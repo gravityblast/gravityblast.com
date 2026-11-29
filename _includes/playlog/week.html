@@ -24,6 +24,10 @@
       </a>
       <div class="topbar-right">
         <span class="topbar-note">{{ month }} {{ w.year }}</span>
+        <button class="share-week" type="button" hidden title="Share this week as an Instagram Story">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 7.6 7.6l1.3 1.3 2.2-2.2V15h1.8V6.7l2.2 2.2 1.3-1.3zM5 11h2v8h10v-8h2v10H5z"/></svg>
+          <span>Share</span>
+        </button>
         <a class="random-week" href="{{ '/playlog/' | relative_url }}" data-weeks="{{ '/playlog/weeks.json' | relative_url }}" data-current="{{ w.url | relative_url }}" title="Go to a random week">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v4h-1.8V7.1l-3.6 3.6-1.3-1.3 3.6-3.6H16zM4 6.2h3.4c1.3 0 2.5.6 3.3 1.6l5.4 7.1c.4.5 1 .8 1.7.8h.4v-.9H20v4h-1.8v-.9h-.4c-1.3 0-2.5-.6-3.3-1.6L9.1 9.2c-.4-.5-1-.8-1.7-.8H4zm0 9.8h3.4c.6 0 1.2-.3 1.6-.8l.9-1.2 1.1 1.5-.6.8c-.8 1-2 1.6-3.3 1.6H4z"/></svg>
           <span>Random week</span>
@@ -38,6 +42,10 @@
   {% if w.previous %}
   <a class="side-arrow side-right" href="{{ w.previous.url | relative_url }}" aria-label="Older: No. {{ w.previous.issue }}, week {{ w.previous.week }} of {{ w.previous.year }}" title="Older: No. {{ w.previous.issue }} · Week {{ w.previous.week }}, {{ w.previous.year }}"><span aria-hidden="true">&rarr;</span></a>
   {% endif %}
+
+  <script type="application/json" class="pl-share-data">{"issue": {{ w.issue | jsonify }}, "week": {{ w.week | jsonify }}, "year": {{ w.year | jsonify }}, "dates": {{ w.start | date: "%-d %b" | append: " – " | append: end | append: " " | append: w.year | jsonify }}, "bg": {{ w.bg | jsonify }}, "palette": {{ w.palette | jsonify }}, "url": {{ w.url | absolute_url | jsonify }},
+    "lead": {"name": {{ lead.name | jsonify }}, "artist": {{ lead.artist | jsonify }}, "cover": {% if lead_img %}{{ lead_img | relative_url | jsonify }}{% else %}null{% endif %}},
+    "rest": [{% for a in rest %}{"name": {{ a.name | jsonify }}, "cover": {% if a.cover %}{{ a.cover | relative_url | jsonify }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
 
   <main class="spread{% if rest.size == 0 %} solo{% endif %}">
     <div class="inner masthead">

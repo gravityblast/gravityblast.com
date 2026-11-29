@@ -255,3 +255,29 @@ body.pl-week { background: var(--paper); }
 }
 @media (max-width: 480px) { .mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Share as an Instagram Story ---------- */
+.share-week {
+  display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: inherit; background: none; border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor;
+  transition: background .15s, color .15s;
+}
+.share-week[hidden] { display: none; }
+.share-week .ic { font-size: 16px; }
+.share-week:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
+@media (max-width: 560px) { .share-week span { display: none; } .share-week { padding: 9px; } .topbar-right { gap: 10px; } }
+.share-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .78); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
+.share-overlay[hidden] { display: none; }
+.share-box { display: grid; gap: 14px; justify-items: center; width: min(100%, 420px); color: #fbfaf7; }
+.share-preview { width: min(100%, calc((100svh - 200px) * 9 / 16)); aspect-ratio: 9 / 16; background: #1b1b1e; border-radius: 14px;
+  overflow: hidden; display: grid; place-items: center; box-shadow: 0 20px 50px -20px #000; }
+.share-preview img { width: 100%; height: 100%; display: block; }
+.share-wait { font-size: 14px; opacity: .7; }
+.share-tip { margin: 0; font-size: 14px; line-height: 1.4; text-align: center; opacity: .8; max-width: 34ch; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.share-actions button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  background: rgb(255 255 255 / .12); color: #fbfaf7; }
+.share-actions button[hidden] { display: none; }
+.share-actions button:disabled { opacity: .4; cursor: default; }
+.share-actions .share-go { background: #fbfaf7; color: #121214; }
