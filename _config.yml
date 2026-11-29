@@ -25,3 +25,18 @@ rss_description: 'dev blog by Andrea Franz'
 # Not part of the site
 exclude:
   - script
+
+# Playlog: a separate weekly music log at /playlog/, with its own posts
+# (_playlog/), layouts (_layouts/playlog/) and assets (assets/playlog/).
+# Not part of the blog's posts, pagination or feed.
+collections:
+  playlog:
+    output: true
+    permalink: /playlog/:year/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: playlog
+    values:
+      layout: playlog/week

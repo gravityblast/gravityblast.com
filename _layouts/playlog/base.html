@@ -1,0 +1,26 @@
+{%- comment -%} Pages can show another week: show_latest (the newest week) or show_year (that year's last week). {%- endcomment -%}
+{%- if page.show_year -%}{%- assign doc = site.playlog | where: "year", page.show_year | last -%}
+{%- elsif page.show_latest -%}{%- assign doc = site.playlog | last -%}
+{%- else -%}{%- assign doc = page -%}{%- endif -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if doc.week %}No. {{ doc.issue }} · Week {{ doc.week }}, {{ doc.year }} · {% endif %}Gravityblast Playlog</title>
+  <meta name="description" content="{% if doc.week %}Albums I listened to in week {{ doc.week }} of {{ doc.year }}.{% else %}A weekly log of the albums I listen to.{% endif %}">
+  {% if doc.bg %}<meta name="theme-color" content="{{ doc.bg }}">{% else %}<meta name="theme-color" content="#0d0d0f">{% endif %}
+  {% if doc.week %}<link rel="canonical" href="{{ doc.url | absolute_url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/playlog/playlog.css' | relative_url }}">
+  {% if doc.previous %}<link rel="prev" href="{{ doc.previous.url | relative_url }}">{% endif %}
+  {% if doc.next %}<link rel="next" href="{{ doc.next.url | relative_url }}">{% endif %}
+</head>
+<body class="{{ page.body_class | default: 'pl-week' }}">
+{{ content }}
+<script src="{{ '/assets/playlog/playlog.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/playlog/player.js' | relative_url }}" defer></script>
+</body>
+</html>

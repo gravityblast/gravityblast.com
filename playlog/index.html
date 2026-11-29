@@ -1,0 +1,7 @@
+---
+layout: playlog/base
+permalink: /playlog/
+show_latest: true
+---
+{%- assign latest = site.playlog | last -%}
+{% include playlog/week.html w=latest %}

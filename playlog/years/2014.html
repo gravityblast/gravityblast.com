@@ -1,0 +1,8 @@
+---
+layout: playlog/base
+permalink: /playlog/2014/
+show_year: 2014
+---
+{%- assign year_weeks = site.playlog | where: "year", 2014 -%}
+{%- assign w = year_weeks | last -%}
+{% include playlog/week.html w=w %}

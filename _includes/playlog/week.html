@@ -1,0 +1,155 @@
+{%- comment -%} One week spread. Used by the week pages and by /playlog/ (the latest week). Pass the week document as w. {%- endcomment -%}
+{%- assign w = include.w -%}
+{%- assign lead = w.albums | first -%}
+{%- assign rest = w.albums | slice: 1, 999 -%}
+{%- assign lead_img = w.lead_cover | default: lead.cover -%}
+{%- assign start = w.start | date: "%-d %b" -%}
+{%- assign end = w.end | date: "%-d %b" -%}
+{%- assign month = w.end | date: "%B" -%}
+<div class="spread-page" style="--bg: {{ w.bg }}; --ink: var(--ink-{{ w.ink }}); --ink-rev: var(--ink-{% if w.ink == 'dark' %}light{% else %}dark{% endif %}){% if w.palette %}; --p1: {{ w.tag_color | default: w.palette[0] }}; --p2: {{ w.palette[2] | default: w.palette[1] }}{% endif %}">
+
+  <header class="topbar">
+    <div class="inner">
+      {%- assign pl_letters = "P,L,A,Y,L,O,G" | split: "," -%}
+      {%- assign pl_colors = w.palette | default: "#ff6b4a,#ffc93c,#4cd4b0,#5aa9ff,#c77dff,#ff7ab6,#9be15d" -%}
+      {%- if pl_colors.first == nil -%}{%- assign pl_colors = pl_colors | split: "," -%}{%- endif -%}
+      <a class="brand" href="{{ '/playlog/' | relative_url }}" aria-label="Gravityblast Playlog" style="--g1: {{ pl_colors[0] }}; --g2: {{ pl_colors[3] | default: pl_colors[1] }}; --g3: {{ pl_colors[6] | default: pl_colors[2] }}">
+        <span class="brand-site">gravityblast</span>
+        <span class="brand-word" aria-hidden="true">
+          {%- for l in pl_letters -%}
+          {%- assign ci = forloop.index0 | modulo: pl_colors.size -%}
+          <span style="--lc: {{ pl_colors[ci] }}">{{ l }}</span>
+          {%- endfor -%}
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="topbar-note">{{ month }} {{ w.year }}</span>
+        <a class="random-week" href="{{ '/playlog/' | relative_url }}" data-weeks="{{ '/playlog/weeks.json' | relative_url }}" data-current="{{ w.url | relative_url }}" title="Go to a random week">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v4h-1.8V7.1l-3.6 3.6-1.3-1.3 3.6-3.6H16zM4 6.2h3.4c1.3 0 2.5.6 3.3 1.6l5.4 7.1c.4.5 1 .8 1.7.8h.4v-.9H20v4h-1.8v-.9h-.4c-1.3 0-2.5-.6-3.3-1.6L9.1 9.2c-.4-.5-1-.8-1.7-.8H4zm0 9.8h3.4c.6 0 1.2-.3 1.6-.8l.9-1.2 1.1 1.5-.6.8c-.8 1-2 1.6-3.3 1.6H4z"/></svg>
+          <span>Random week</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  {% if w.next %}
+  <a class="side-arrow side-left" href="{{ w.next.url | relative_url }}" aria-label="Newer: No. {{ w.next.issue }}, week {{ w.next.week }} of {{ w.next.year }}" title="Newer: No. {{ w.next.issue }} · Week {{ w.next.week }}, {{ w.next.year }}"><span aria-hidden="true">&larr;</span></a>
+  {% endif %}
+  {% if w.previous %}
+  <a class="side-arrow side-right" href="{{ w.previous.url | relative_url }}" aria-label="Older: No. {{ w.previous.issue }}, week {{ w.previous.week }} of {{ w.previous.year }}" title="Older: No. {{ w.previous.issue }} · Week {{ w.previous.week }}, {{ w.previous.year }}"><span aria-hidden="true">&rarr;</span></a>
+  {% endif %}
+
+  <main class="spread{% if rest.size == 0 %} solo{% endif %}">
+    <div class="inner masthead">
+      <div class="mast-num">
+        <div class="kicker">{{ w.start | date: "%-d %b" }} – {{ w.end | date: "%-d %b %Y" }}</div>
+        <h1><span class="no">No.</span>{{ w.issue }}</h1>
+      </div>
+      <div class="mast-text">
+        <div class="yr">Week {{ w.week }}<span class="sep">·</span>{{ w.year }}</div>
+        <p class="dek">
+          {%- if rest.size > 0 -%}
+            <i>{{ lead.name }}</i> led the week, with {{ rest.size }} other album{% if rest.size != 1 %}s{% endif %} beside it{% if w.new_count > 0 %}. {{ w.new_count }} of the {{ w.albums.size }} {% if w.new_count == 1 %}was{% else %}were{% endif %} new to me{% endif %}.
+          {%- elsif lead -%}
+            Just one album this week: <i>{{ lead.name }}</i>.
+          {%- else -%}
+            No full albums this week, just songs here and there.
+          {%- endif -%}
+        </p>
+      </div>
+    </div>
+
+    <div class="inner cols">
+      <div class="head">
+        {%- if lead %}
+        <figure class="album lead"{% if lead.track %} data-track="{{ lead.track }}" data-song="{{ lead.song | escape }}" data-from="{{ lead.name | escape }} · {{ lead.artist | escape }}"{% endif %}>
+          <div class="art">{% if lead_img %}<img width="560" height="560" src="{{ lead_img | relative_url }}" alt="Cover of {{ lead.name | escape }} by {{ lead.artist | escape }}">{% endif %}{% if lead.track %}<button class="art-play" type="button" aria-label="Play {{ lead.song | default: lead.name | escape }} from {{ lead.name | escape }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>{% endif %}</div>
+          <figcaption><b>{{ lead.name }}</b><span>{{ lead.artist }}</span></figcaption>
+        </figure>
+        {%- endif %}
+      </div>
+
+      {% if rest.size > 0 %}
+      <div class="rest">
+        <div class="rest-title">Also this week</div>
+        {% for a in rest %}
+        <figure class="album"{% if a.track %} data-track="{{ a.track }}" data-song="{{ a.song | escape }}" data-from="{{ a.name | escape }} · {{ a.artist | escape }}"{% endif %}>
+          <div class="art">{% if a.cover %}<img width="300" height="300" src="{{ a.cover | relative_url }}" alt="Cover of {{ a.name | escape }} by {{ a.artist | escape }}" loading="lazy" decoding="async">{% endif %}{% if a.track %}<button class="art-play" type="button" aria-label="Play {{ a.song | default: a.name | escape }} from {{ a.name | escape }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>{% endif %}</div>
+          <figcaption><b>{{ a.name }}</b><span>{{ a.artist }}</span></figcaption>
+        </figure>
+        {% endfor %}
+        {%- if w.heard and w.heard.size > 0 %}
+        <section class="heard" aria-label="Also heard">
+          <h2 class="heard-title">Also heard <span>{{ w.heard.size }} song{% if w.heard.size != 1 %}s{% endif %} from albums I only dipped into</span></h2>
+          <ol class="heard-list">
+            {%- for h in w.heard %}
+            <li{% if h.track %} data-track="{{ h.track }}" data-song="{{ h.song | escape }}" data-from="{{ h.artist | escape }}"{% endif %}>{% if h.track %}<button class="heard-play" type="button" aria-label="Play {{ h.song | escape }} by {{ h.artist | escape }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>{% endif %}<b>{{ h.song }}</b> <span>{{ h.artist }}</span></li>
+            {%- endfor %}
+          </ol>
+        </section>
+        {%- endif %}
+      </div>
+      {% else %}
+      <div class="solo-col">
+        {%- if w.heard and w.heard.size > 0 %}
+        <section class="heard" aria-label="Also heard">
+          <h2 class="heard-title">Also heard <span>{{ w.heard.size }} song{% if w.heard.size != 1 %}s{% endif %} from albums I only dipped into</span></h2>
+          <ol class="heard-list">
+            {%- for h in w.heard %}
+            <li{% if h.track %} data-track="{{ h.track }}" data-song="{{ h.song | escape }}" data-from="{{ h.artist | escape }}"{% endif %}>{% if h.track %}<button class="heard-play" type="button" aria-label="Play {{ h.song | escape }} by {{ h.artist | escape }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>{% endif %}<b>{{ h.song }}</b> <span>{{ h.artist }}</span></li>
+            {%- endfor %}
+          </ol>
+        </section>
+        {%- endif %}
+      </div>
+      {% endif %}
+    </div>
+  </main>
+
+  <div class="player" id="pl-player" aria-label="Week player">
+    <div class="inner">
+      <div class="player-controls">
+        <button type="button" class="pc-prev" aria-label="Previous song"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2.2v12H7zM10.2 12 19 18V6z"/></svg></button>
+        <button type="button" class="pc-play" aria-label="Play this week"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <button type="button" class="pc-next" aria-label="Next song"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 6H17v12h-2.2zM5 6v12l8.8-6z"/></svg></button>
+      </div>
+      <div class="player-now">
+        <b class="pn-title">Play this week</b>
+        <span class="pn-from">One song from each album, then the songs I also heard</span>
+      </div>
+      <div class="player-embed"><div id="pl-embed"></div></div>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Weeks">
+    <div class="inner">
+      {% if w.next %}
+      <a class="pager-link newer" href="{{ w.next.url | relative_url }}" style="--pbg: {{ w.next.bg }}; --pink: var(--ink-{{ w.next.ink }})">
+        <span class="pager-dir">&larr; Newer week</span>
+        <span class="pager-title"><span class="no">No.</span>{{ w.next.issue }}{%- assign gap = w.next.issue | minus: w.issue -%}<small>Week {{ w.next.week }} · {{ w.next.start | date: "%-d %b" }} – {{ w.next.end | date: "%-d %b %Y" }}{% if gap > 1 %}<em class="gap"> · {% if gap > 8 %}{% assign months = gap | times: 7 | divided_by: 30 %}{{ months }} month{% if months != 1 %}s{% endif %}{% else %}{{ gap }} weeks{% endif %} later</em>{% endif %}</small></span>
+      </a>
+      {% else %}<span></span>{% endif %}
+      {% if w.previous %}
+      <a class="pager-link older" href="{{ w.previous.url | relative_url }}" style="--pbg: {{ w.previous.bg }}; --pink: var(--ink-{{ w.previous.ink }})">
+        <span class="pager-dir">Older week &rarr;</span>
+        <span class="pager-title"><span class="no">No.</span>{{ w.previous.issue }}{%- assign gap = w.issue | minus: w.previous.issue -%}<small>Week {{ w.previous.week }} · {{ w.previous.start | date: "%-d %b" }} – {{ w.previous.end | date: "%-d %b %Y" }}{% if gap > 1 %}<em class="gap"> · {% if gap > 8 %}{% assign months = gap | times: 7 | divided_by: 30 %}{{ months }} month{% if months != 1 %}s{% endif %}{% else %}{{ gap }} weeks{% endif %} earlier</em>{% endif %}</small></span>
+      </a>
+      {% else %}<span></span>{% endif %}
+    </div>
+    <div class="inner">
+      {%- assign pl_years = site.playlog | map: "year" | uniq -%}
+      <div class="pager-years" aria-label="Years">
+        {%- for y in pl_years reversed -%}
+        <a href="{{ '/playlog/' | append: y | append: '/' | relative_url }}"{% if y == w.year %} aria-current="true"{% endif %}>{{ y }}</a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </nav>
+
+  <footer class="pl-footer">
+    <div class="inner">
+      <p><b>Gravityblast Playlog</b> · a weekly log of the albums I listen to. An album counts when I played at least two different songs from it that week; New marks the first week I ever played it.</p>
+      <p><a href="{{ '/' | relative_url }}">gravityblast.com &rarr;</a></p>
+    </div>
+  </footer>
+</div>
