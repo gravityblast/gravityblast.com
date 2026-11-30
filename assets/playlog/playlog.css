@@ -281,3 +281,29 @@ body.pl-week { background: var(--paper); }
 .share-actions button[hidden] { display: none; }
 .share-actions button:disabled { opacity: .4; cursor: default; }
 .share-actions .share-go { background: #fbfaf7; color: #121214; }
+
+/* "↓ N more" chip above the player bar, shown while albums are below the fold (playlog.js). */
+.more-chip {
+  position: fixed; left: 50%; z-index: 21; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  font: 500 12px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 999px; background: #121214; color: #fbfaf7;
+  box-shadow: 0 6px 20px -6px rgb(0 0 0 / .55);
+  animation: more-chip-in .35s ease-out;
+}
+.more-chip[hidden] { display: none; }
+.more-chip .ic { width: 16px; height: 16px; fill: none; animation: more-chip-nudge 1.6s ease-in-out .6s 3; }
+.more-chip:hover { background: #2a2a2e; }
+.more-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@keyframes more-chip-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@keyframes more-chip-nudge { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .more-chip, .more-chip .ic { animation: none; } }
+
+/* Fade above the floating player bar: covers dissolve into the page color, hinting at more below. */
+.player-mark { height: 1px; margin-bottom: -1px; }
+.player::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 72px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  opacity: 0; transition: opacity .25s;
+}
+.player.is-floating::before { opacity: 1; }
