@@ -72,12 +72,14 @@
     var leadSize = rest.length ? 640 : 740, small = 200, gap = 20;
     var pillH = 92, datesY = pillH + 80, base = datesY + 12 + numSize * 0.76, weekY = base + 80;
     var coverY = weekY + 54, nameY = coverY + leadSize + 76, artistY = nameY + 58;
-    // Only the wordmark pill sits at the very top. Everything else (dates, number, week, covers,
-    // names) is one block, centered between the pill and Instagram's reply bar (bottom ~260px).
-    var oy = 90;
+    // The address sits at the very bottom. Above it, the wordmark pill and the block (dates, number,
+    // week, covers, names) are spaced evenly: top edge → pill, pill → block and block → address
+    // all get the same gap.
+    var addrTop = H - 80 - 21;  // top of the address capitals (28px text, baseline at H - 80)
     var bodyTop = datesY - 26, bodyH = artistY + 16 - bodyTop;
-    var areaTop = oy + pillH, areaH = (H - 260) - areaTop;
-    var cy = areaTop + Math.max(40, Math.round((areaH - bodyH) / 2)) - bodyTop;  // offset for the block
+    var space = Math.max(40, Math.round((addrTop - pillH - bodyH) / 3));
+    var oy = space;
+    var cy = oy + pillH + space - bodyTop;  // offset for the block
 
     // The wordmark pill.
     ctx.font = "italic 44px " + SERIF;
