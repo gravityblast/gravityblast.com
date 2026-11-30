@@ -1,6 +1,6 @@
 ---
 layout: post
-title: NFT built-in Swap Market with gasless listing
+title: Trait-based ERC-721 swaps with gasless listings
 cover: /assets/images/covers/cyber.jpg
 share_image: /assets/images/cyber-tarot/CyberTarot-share.jpg
 tags:
@@ -24,7 +24,7 @@ If all or some of the **traits are on chain**, it's easy to implement a swap wit
 And anyone can list their cards simply using a signature,
 following the same pattern as the one used in the [EIP-2612 permit](https://eips.ethereum.org/EIPS/eip-2612) function.
 
-Moreover, we can add some **swap rules** in the [EIP-721 message](https://eips.ethereum.org/EIPS/eip-712) that validate
+Moreover, we can add some **swap rules** in the [EIP-712 message](https://eips.ethereum.org/EIPS/eip-712) that validate
 the swap based on the traits I like.
 
 ## Example:
@@ -42,7 +42,7 @@ The rule can be a simple bitstring like:
 * `1011` (swappable only with trait A, B, **or** D)
 
 I like this idea because it adds more dynamics for collectors, even if it can be very specific to each project and cannot really be
-used as a standard. Nevertheless, I decided to start a new [project](https://cybertarotnft.com) to test it,
+used as a standard. Nevertheless, I decided to start a new project to test it,
 together with my friend and favourite artist [Royb](https://twitter.com/ROYB_Art).
 
 For both of us this has been a side project, and therefore it took many months to be completed,
@@ -61,7 +61,7 @@ hopefully by sponsoring people from the community to contribute to it.
 
 ![Cyber Tarot Drawings](/assets/images/cyber-tarot/cyber-tarot-3.jpg)
 
-We named it [CyberTarot](https://cybertarotnft.com), and Royb started producing some amazing work,
+We named it CyberTarot, and Royb started producing some amazing work,
 with more than 450 drawings that together built a collection of 580 unique traits and 10K
 CyberTarot Minor Arcana.
 
@@ -84,7 +84,7 @@ by adding much more diversification and value to the art,
 as well as by introducing gamification dynamics that we are really excited to see in action soon.
 
 If this project has gotten you excited like we are,
-please share this post and follow/share our [CyberTarotNFT Twitter account](https://twitter.com/CyberTarotNFT).
+please share this post.
 
 If you want to collaborate and help build a community around the CyberTarot, [please slide in my DM](https://twitter.com/gravityblast) :).
 
